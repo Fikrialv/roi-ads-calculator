@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ROI Ads Calculator | CREATIV.CO</title>
+  <meta name="description" content="Kalkulator ROI dan ROAS iklan digital untuk membaca performa campaign secara cepat, ringan, dan aman di GitHub Pages." />
+  <meta name="robots" content="index, follow" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; upgrade-insecure-requests" />
+  <meta http-equiv="Permissions-Policy" content="camera=(), microphone=(), geolocation=(), payment=(), usb=(), bluetooth=()" />
+  <meta http-equiv="X-Content-Type-Options" content="nosniff" />
+  <meta property="og:title" content="ROI Ads Calculator | CREATIV.CO" />
+  <meta property="og:description" content="Hitung ROAS, ROI, profit bersih, CPO, dan break-even ROAS campaign digital." />
+  <meta property="og:type" content="website" />
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="scroll-progress" id="progress" aria-hidden="true"></div>
+
+  <header class="site-header" id="top">
+    <a class="brand" href="#top" aria-label="CREATIV.CO ROI Ads Calculator">
+      <img src="assets/logo.svg" alt="CREATIV.CO" />
+    </a>
+
+    <nav class="nav-links" id="navLinks" aria-label="Navigasi utama">
+      <a href="#calculator">Calculator</a>
+      <a href="#insight">Insight</a>
+      <a href="#guide">Guide</a>
+      <a href="#formula">Formula</a>
+      <a class="nav-cta" href="https://www.instagram.com/vi.4lv/" target="_blank" rel="noopener noreferrer nofollow">DM Instagram</a>
+    </nav>
+
+    <button class="menu-btn" id="menuBtn" type="button" aria-label="Buka menu" aria-expanded="false" aria-controls="navLinks">
+      <span></span><span></span><span></span>
+    </button>
+  </header>
+
+  <main>
+    <section class="hero section">
+      <div class="container hero-grid">
+        <div class="hero-copy reveal">
+          <span class="eyebrow">MARKETING TOOL</span>
+          <h1>ROI Ads Calculator untuk membaca performa iklan lebih cepat.</h1>
+          <p>
+            Tool ringan untuk menghitung ROI, ROAS, profit, biaya per order, dan break-even ROAS dari campaign digital. Cocok untuk UMKM, advertiser, dan pemilik bisnis yang ingin melihat apakah iklan sudah menguntungkan.
+          </p>
+          <div class="hero-actions">
+            <a class="btn primary" href="#calculator">Hitung Sekarang</a>
+            <a class="btn ghost" href="#guide">Lihat Panduan</a>
+          </div>
+        </div>
+
+        <div class="hero-panel reveal" aria-label="Preview dashboard kalkulator">
+          <div class="panel-top">
+            <span class="dot red"></span>
+            <span class="dot yellow"></span>
+            <span class="dot green"></span>
+            <p>campaign-report.creativ.co</p>
+          </div>
+
+          <div class="mock-dashboard">
+            <div class="mock-card big">
+              <small>ROAS</small>
+              <strong>4.25x</strong>
+              <em>Healthy campaign</em>
+            </div>
+            <div class="mock-card">
+              <small>ROI</small>
+              <strong>325%</strong>
+            </div>
+            <div class="mock-card">
+              <small>Profit</small>
+              <strong>Rp 3,2jt</strong>
+            </div>
+            <div class="mock-chart" aria-hidden="true">
+              <i style="height:35%"></i>
+              <i style="height:62%"></i>
+              <i style="height:48%"></i>
+              <i style="height:76%"></i>
+              <i style="height:90%"></i>
+              <i style="height:68%"></i>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="calculator">
+      <div class="container calc-grid">
+        <div class="calculator-card reveal">
+          <div class="section-head compact">
+            <span class="eyebrow">Calculator</span>
+            <h2>Masukkan angka campaign.</h2>
+            <p>Gunakan data real dari iklan kamu. Semua perhitungan berjalan di browser dan tidak menyimpan data.</p>
+          </div>
+
+          <form id="adsForm" class="form" autocomplete="off">
+            <label>
+              <span>Budget Iklan</span>
+              <div class="field">
+                <span class="prefix">Rp</span>
+                <input id="adSpend" type="number" min="0" inputmode="numeric" placeholder="1000000" required />
+              </div>
+            </label>
+
+            <label>
+              <span>Revenue / Omzet dari Campaign</span>
+              <div class="field">
+                <span class="prefix">Rp</span>
+                <input id="revenue" type="number" min="0" inputmode="numeric" placeholder="4500000" required />
+              </div>
+            </label>
+
+            <label>
+              <span>Biaya Produk / Operasional</span>
+              <div class="field">
+                <span class="prefix">Rp</span>
+                <input id="cost" type="number" min="0" inputmode="numeric" placeholder="1800000" required />
+              </div>
+            </label>
+
+            <label>
+              <span>Jumlah Order / Leads</span>
+              <div class="field">
+                <span class="prefix">#</span>
+                <input id="orders" type="number" min="1" inputmode="numeric" placeholder="40" required />
+              </div>
+            </label>
+
+            <div class="form-actions">
+              <button class="btn primary" type="submit">Hitung Performa</button>
+              <button class="btn ghost" type="button" id="resetBtn">Reset</button>
+            </div>
+          </form>
+        </div>
+
+        <aside class="results reveal" id="insight">
+          <div class="result-card highlight" id="statusCard">
+            <small>Campaign Status</small>
+            <strong id="statusText">Belum dihitung</strong>
+            <p id="statusDesc">Masukkan data campaign untuk melihat insight otomatis.</p>
+          </div>
+
+          <div class="result-list">
+            <div class="result-card">
+              <small>ROAS</small>
+              <strong id="roasValue">0x</strong>
+              <p>Revenue ÷ budget iklan</p>
+            </div>
+            <div class="result-card">
+              <small>ROI</small>
+              <strong id="roiValue">0%</strong>
+              <p>Profit bersih ÷ total biaya</p>
+            </div>
+            <div class="result-card">
+              <small>Profit Bersih</small>
+              <strong id="profitValue">Rp 0</strong>
+              <p>Revenue - budget - biaya</p>
+            </div>
+            <div class="result-card">
+              <small>Cost per Order</small>
+              <strong id="cpoValue">Rp 0</strong>
+              <p>Budget iklan ÷ order</p>
+            </div>
+            <div class="result-card wide">
+              <small>Break-even ROAS</small>
+              <strong id="beRoasValue">0x</strong>
+              <p>ROAS minimal agar campaign tidak rugi.</p>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section class="section guide" id="guide">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="eyebrow">How to Read</span>
+          <h2>Cara membaca hasilnya.</h2>
+          <p>Gunakan hasil kalkulator sebagai indikator awal sebelum mengambil keputusan scaling, optimasi, atau pause campaign.</p>
+        </div>
+
+        <div class="guide-grid">
+          <article class="guide-card reveal">
+            <span>01</span>
+            <h3>ROAS</h3>
+            <p>ROAS menunjukkan berapa omzet yang dihasilkan dari setiap Rp 1 biaya iklan. Semakin besar ROAS, semakin baik performa revenue.</p>
+          </article>
+          <article class="guide-card reveal">
+            <span>02</span>
+            <h3>ROI</h3>
+            <p>ROI membaca keuntungan setelah biaya iklan dan operasional. Ini lebih realistis untuk melihat profit bersih campaign.</p>
+          </article>
+          <article class="guide-card reveal">
+            <span>03</span>
+            <h3>CPO</h3>
+            <p>Cost per Order membantu melihat biaya akuisisi. Bandingkan dengan margin produk agar tahu iklan masih aman.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section formula" id="formula">
+      <div class="container formula-grid">
+        <div class="section-head reveal">
+          <span class="eyebrow">Formula</span>
+          <h2>Rumus yang dipakai.</h2>
+          <p>Semua rumus dibuat sederhana agar mudah dipahami dan cocok untuk quick-check campaign.</p>
+        </div>
+
+        <div class="formula-cards reveal">
+          <div><strong>ROAS</strong><span>Revenue ÷ Budget Iklan</span></div>
+          <div><strong>Profit</strong><span>Revenue - Budget - Biaya</span></div>
+          <div><strong>ROI</strong><span>Profit ÷ Total Biaya × 100</span></div>
+          <div><strong>CPO</strong><span>Budget Iklan ÷ Order</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section cta">
+      <div class="container cta-box reveal">
+        <div>
+          <span class="eyebrow">CREATIV.CO</span>
+          <h2>Butuh landing page yang bisa bantu campaign lebih jelas?</h2>
+          <p>Konsultasikan kebutuhan website campaign, funnel, atau landing page bisnis melalui DM Instagram.</p>
+        </div>
+        <a class="btn dark" href="https://www.instagram.com/vi.4lv/" target="_blank" rel="noopener noreferrer nofollow">DM Instagram</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <p>© 2026 CREATIV.CO — ROI Ads Calculator.</p>
+      <a href="#top">Back to top ↑</a>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
